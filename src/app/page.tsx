@@ -1,100 +1,161 @@
-import Image from "next/image";
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { Sparkles, ArrowRight, ShieldCheck, Cpu, BarChart3, Palette, GraduationCap, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="min-h-screen relative flex flex-col items-center justify-between overflow-hidden">
+      {/* Background Decorative Rings/Glows */}
+      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-purple-900/20 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-900/20 blur-[120px] pointer-events-none" />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      {/* Header */}
+      <header className="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between relative z-10">
+        <div className="flex items-center gap-2">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center glow-accent">
+            <Sparkles className="w-5 h-5 text-white" />
+          </div>
+          <span className="text-xl font-bold bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
+            Nexiv
+          </span>
+        </div>
+        <Link
+          href="/login"
+          className="px-5 py-2 text-sm font-semibold rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all duration-300 flex items-center gap-2 cursor-pointer"
+        >
+          <span>Portal Login</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </header>
+
+      {/* Hero Section */}
+      <main className="w-full max-w-7xl mx-auto px-6 py-12 md:py-24 flex flex-col items-center text-center relative z-10 flex-1 justify-center">
+        {/* Animated Badge */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-xs font-semibold mb-6 uppercase tracking-wider"
+        >
+          <GraduationCap className="w-3.5 h-3.5" />
+          <span>V1.0 Approved Platform</span>
+        </motion.div>
+
+        {/* Hero Title */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6 max-w-4xl leading-[1.1] font-sans"
+        >
+          Bridging Education and{' '}
+          <span className="bg-gradient-to-r from-purple-400 via-indigo-300 to-sky-300 bg-clip-text text-transparent">
+            Industry Skill Demands
+          </span>
+        </motion.h1>
+
+        {/* Hero Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-gray-400 text-base sm:text-xl mb-10 max-w-2xl font-light"
+        >
+          A comprehensive learning management system tailormade for ECE students and design enthusiasts. Master UI/UX, Power BI, and Smart Electronics with task-based grading and verified credentials.
+        </motion.p>
+
+        {/* Action Button */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full"
+        >
+          <Link
+            href="/login"
+            className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl font-bold text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 cursor-pointer"
           >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <span>Enter Student & Admin Portal</span>
+            <ArrowRight className="w-5 h-5" />
+          </Link>
+        </motion.div>
+
+        {/* Feature Highlights Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-24">
+          {/* UI/UX Track Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="glass-card rounded-3xl p-8 text-left relative overflow-hidden group"
           >
-            Read our docs
-          </a>
+            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-6 text-purple-400 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300">
+              <Palette className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-bold mb-3 text-white">UI/UX Design</h3>
+            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+              Master wireframing, component variables, auto-layouts, and user workflows. Build high-fidelity visual products.
+            </p>
+            <div className="flex items-center text-xs font-semibold text-purple-400 group-hover:text-purple-300 transition-colors">
+              <span>EXPLORE path</span>
+              <ArrowUpRight className="w-4 h-4 ml-1" />
+            </div>
+          </motion.div>
+
+          {/* Power BI Track Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="glass-card rounded-3xl p-8 text-left relative overflow-hidden group"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-6 text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+              <BarChart3 className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-bold mb-3 text-white">Power BI Analytics</h3>
+            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+              Connect raw datasets, build relation schemas, model formulas with DAX, and construct dynamic corporate dashboards.
+            </p>
+            <div className="flex items-center text-xs font-semibold text-indigo-400 group-hover:text-indigo-300 transition-colors">
+              <span>EXPLORE path</span>
+              <ArrowUpRight className="w-4 h-4 ml-1" />
+            </div>
+          </motion.div>
+
+          {/* Electronics Track Card */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="glass-card rounded-3xl p-8 text-left relative overflow-hidden group"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-6 text-sky-400 group-hover:bg-sky-600 group-hover:text-white transition-all duration-300">
+              <Cpu className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-bold mb-3 text-white">Electronics & IoT</h3>
+            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+              Learn basic circuit theory, embedded microcontroller programming, and simulated sensor integration.
+            </p>
+            <div className="flex items-center text-xs font-semibold text-sky-400 group-hover:text-sky-300 transition-colors">
+              <span>EXPLORE path</span>
+              <ArrowUpRight className="w-4 h-4 ml-1" />
+            </div>
+          </motion.div>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="w-full border-t border-white/5 bg-slate-950/20 py-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-purple-500/80" />
+            <span>Secure QR-verified certification system</span>
+          </div>
+          <span>&copy; {new Date().getFullYear()} Nexiv Learning Systems. All Rights Reserved.</span>
+        </div>
       </footer>
     </div>
   );
